@@ -3,7 +3,7 @@ export async function onRequestPost(context) {
   const data = await request.json();
   
   // GANTI URL DI BAWAH DENGAN URL WEB APP DARI GOOGLE APPS SCRIPT ANDA
-  const googleScriptUrl = "URL_Whttps://script.google.com/macros/s/AKfycbwvQLVmrUHHp9LGVHGgnxBH3DItMvyeke91YvE0fajVr8nJmBU9cPLUlLDkSoF_FPSo/exec";
+  const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwvQLVmrUHHp9LGVHGgnxBH3DItMvyeke91YvE0fajVr8nJmBU9cPLUlLDkSoF_FPSo/exec";
 
   const response = await fetch(googleScriptUrl, {
     method: 'POST',
