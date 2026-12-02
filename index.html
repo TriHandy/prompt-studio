@@ -3,152 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio</title>
+  <title>AI Prompt Studio V2</title>
   <style>
-    /* Reset & Base Styles */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    /* Container Card */
-    .container {
-      background-color: #ffffff;
-      padding: 40px 30px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 450px;
-      transition: transform 0.3s ease;
-    }
-
-    .container:hover {
-      transform: translateY(-5px);
-    }
-
-    h2 {
-      color: #1a202c;
-      text-align: center;
-      margin-bottom: 8px;
-      font-size: 24px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #718096;
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
-
-    /* Form Inputs */
-    .input-group {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      color: #4a5568;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 8px;
-      font-size: 15px;
-      color: #2d3748;
-      transition: all 0.2s ease;
-      background-color: #f8fafc;
-    }
-
-    input:focus {
-      border-color: #4299e1;
-      background-color: #ffffff;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
-    }
-
-    input::placeholder {
-      color: #a0aec0;
-    }
-
-    /* Button */
-    button {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 10px;
-      box-shadow: 0 4px 6px rgba(76, 175, 80, 0.3);
-    }
-
-    button:hover {
-      background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
-    }
-
-    button:disabled {
-      background: #cbd5e0;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-
-    /* Status Text */
-    #status {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 14px;
-      font-weight: 600;
-      min-height: 20px;
-      transition: color 0.3s ease;
-    }
-
-    .status-success { color: #38a169; }
-    .status-error { color: #e53e3e; }
-    .status-loading { color: #3182ce; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+    .container { background-color: #ffffff; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); width: 100%; max-width: 480px; }
+    h2 { color: #1a202c; text-align: center; margin-bottom: 8px; font-size: 24px; }
+    .subtitle { text-align: center; color: #718096; font-size: 14px; margin-bottom: 25px; }
+    .input-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 6px; color: #4a5568; font-size: 13px; font-weight: 600; }
+    input[type="text"] { width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; color: #2d3748; transition: all 0.2s ease; background-color: #f8fafc; }
+    input[type="text"]:focus { border-color: #4299e1; background-color: #ffffff; outline: none; box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+    
+    /* Style untuk Checkbox */
+    .checkbox-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .checkbox-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4a5568; cursor: pointer; }
+    .checkbox-item input { width: 18px; height: 18px; cursor: pointer; }
+    
+    button { width: 100%; padding: 14px; background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(76, 175, 80, 0.3); }
+    button:hover { background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4); }
+    button:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; box-shadow: none; }
+    #status { text-align: center; margin-top: 20px; font-size: 14px; font-weight: 600; min-height: 20px; transition: color 0.3s ease; }
+    .status-success { color: #38a169; } .status-error { color: #e53e3e; } .status-loading { color: #3182ce; }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h2>🎨 Prompt Generator Studio</h2>
-    <p class="subtitle">Buat prompt buku mewarnai terstruktur secara otomatis.</p>
+    <h2>🎨 Prompt Generator V2</h2>
+    <p class="subtitle">Atur detail halaman mewarnai Anda.</p>
     
     <div class="input-group">
       <label for="tema">Tema Utama</label>
-      <input type="text" id="tema" placeholder="Contoh: Hewan, Luar Angkasa, Dapur">
+      <input type="text" id="tema" placeholder="Contoh: Hewan, Luar Angkasa">
     </div>
-
     <div class="input-group">
       <label for="karakter">Karakter</label>
       <input type="text" id="karakter" placeholder="Contoh: Kelinci Chubby, Kucing Astronot">
     </div>
-
     <div class="input-group">
       <label for="scene">Aksi / Scene</label>
       <input type="text" id="scene" placeholder="Contoh: Makan Wortel, Melambaikan Tangan">
+    </div>
+
+    <!-- FITUR BARU: Opsi Tambahan -->
+    <label>Pengaturan Tambahan</label>
+    <div class="checkbox-group">
+      <label class="checkbox-item">
+        <input type="checkbox" id="noMotion">
+        Tanpa Garis Aksi (Static Pose)
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="addScenery">
+        Tambahkan Latar Belakang Sederhana
+      </label>
     </div>
     
     <button id="btnSubmit" onclick="kirim()">Generate & Simpan</button>
@@ -160,21 +68,37 @@
       const tema = document.getElementById('tema').value.trim();
       const karakter = document.getElementById('karakter').value.trim();
       const scene = document.getElementById('scene').value.trim();
+      
+      const noMotion = document.getElementById('noMotion').checked;
+      const addScenery = document.getElementById('addScenery').checked;
+
       const btn = document.getElementById('btnSubmit');
       const statusText = document.getElementById('status');
       
       // Validasi form kosong
       if(!tema || !karakter || !scene) {
-        statusText.innerText = "⚠️ Isi semua kolom terlebih dahulu!";
+        statusText.innerText = "⚠️ Isi Tema, Karakter, dan Scene!";
         statusText.className = "status-error";
         return;
       }
 
-      // Susun prompt lengkap (Tema sudah dimasukkan)
-      const promptLengkap = `Create a coloring book page. Theme: ${tema}. Character: ${karakter}. Scene: ${scene}. Style: bold black outlines, pure white background, no shading, no color.`;
+      // LOGIKA PROMPT DINAMIS
+      let promptLengkap = `Create a coloring book page. Theme: ${tema}. Character: ${karakter}. Scene: ${scene}. Style: bold black outlines, pure white background, no shading, no color.`;
 
-      // Update UI ke status loading
-      statusText.innerText = "⏳ Menyimpan ke Google Sheets...";
+      // Cek Checkbox "Tanpa Garis Aksi"
+      if (noMotion) {
+        promptLengkap += ` No motion lines, static pose, isolated character.`;
+      }
+      
+      // Cek Checkbox "Latar Belakang"
+      if (addScenery) {
+        promptLengkap += ` Include simple background elements related to the scene.`;
+      } else {
+        promptLengkap += ` Isolated character, no background elements, solid white background.`;
+      }
+
+      // Update UI
+      statusText.innerText = "⏳ Menyimpan...";
       statusText.className = "status-loading";
       btn.disabled = true;
       btn.innerText = "Loading...";
@@ -190,19 +114,20 @@
           statusText.innerText = "✅ Berhasil disimpan ke Google Sheets!";
           statusText.className = "status-success";
           
-          // Kosongkan form setelah sukses
+          // Kosongkan form jika sukses
           document.getElementById('tema').value = '';
           document.getElementById('karakter').value = '';
           document.getElementById('scene').value = '';
+          document.getElementById('noMotion').checked = false;
+          document.getElementById('addScenery').checked = false;
         } else {
-          statusText.innerText = "❌ Gagal menyimpan. Cek koneksi backend.";
+          statusText.innerText = "❌ Gagal menyimpan.";
           statusText.className = "status-error";
         }
       } catch (error) {
          statusText.innerText = "❌ Terjadi kesalahan sistem.";
          statusText.className = "status-error";
       } finally {
-        // Kembalikan tombol ke normal
         btn.disabled = false;
         btn.innerText = "Generate & Simpan";
       }
