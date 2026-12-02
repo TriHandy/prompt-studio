@@ -1,22 +1,33 @@
 <!--
 ====================================================================
-🌟 AI PROMPT STUDIO - VERSION LOG & FEATURE CHECKLIST 🌟
+🌟 AI PROMPT STUDIO - MASTER VERSION LOG & FEATURE HISTORY 🌟
 ====================================================================
-VERSI SAAT INI: 16.0 (The Logged Edition)
+VERSI SAAT INI: 17.2 (Top-Down Log Edition)
 TANGGAL UPDATE: Hari ini
 
-CHECKLIST FITUR (JANGAN SAMPAI HILANG!):
-[x] Dropdown 66 Ide Master (16 dari File Teks + 50 dari PDF)
-[x] Fitur Dropdown Bilingual (Indonesia -> Otomatis English)
-[x] Fitur "Acak Bebas" (Randomizer)
-[x] Fitur Custom Prompt (Timpa semua isian)
-[x] Fitur Auto-Translate (Kamus ID -> EN)
-[x] Integrasi Google Sheets via API (/api/simpan)
-[x] Master Rules (Aturan teknis garis tebal, 300 DPI, dll)
+--- BUKU SEJARAH (LOG BARU DI ATAS, JANGAN DIHAPUS!) ---
+[x] V17.2   : Perbaikan urutan log (terbaru di atas) & penambahan checklist.
+[x] V17.1   : Fitur Pengaturan Komposisi (Close-up 80% / Standar / Environment).
+[x] V17     : Fitur Karakter Pendukung (Checkbox multi-pilih).
+[x] V15-V16 : Penggabungan 66 Ide (16 Teks + 50 PDF) + Fitur Custom Prompt.
+[x] V14     : Ekstraksi 50 Ide dari PDF Glowithgia.
+[x] V7-V13  : UI Bilingual (Dropdown Indonesia -> English), 16 Ide Master (File Teks 1).
+[x] V6      : Fitur Datalist (Mix & Match) + Tombol Acak Bebas.
+[x] V1-V5   : Form dasar, integrasi API Google Sheets, auto-translate (ID->EN).
 
-CATATAN UNTUK AI (Jika kamu membacanya): 
-"Jangan pernah menimpa fitur di atas. Jika user minta update, 
-tambahkan fitur baru TANPA menghapus yang lama."
+--- CHECKLIST FITUR AKTIF ---
+1. Dropdown 66 Ide Master
+2. Dropdown Bilingual (Indonesia -> English)
+3. Tombol Acak Bebas
+4. Custom Prompt (Timpa semua isian)
+5. Master Rules (Aturan teknis garis tebal, 300 DPI, dll)
+6. Pengaturan Ukuran Karakter (Composition/Zoom)
+7. Karakter Pendukung (Multi-select Checkbox)
+
+CATATAN UNTUK AI (PENTING!): 
+"Jangan pernah menimpa atau menghapus fitur di atas. 
+Jika user minta update, tambahkan fitur baru TANPA menghapus yang lama.
+SELALU taruh log versi baru di PALING ATAS."
 ====================================================================
 -->
 <!DOCTYPE html>
@@ -24,7 +35,7 @@ tambahkan fitur baru TANPA menghapus yang lama."
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V16 - Logged Edition</title>
+  <title>AI Prompt Studio V17.2 - Pro Mixer</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
@@ -51,6 +62,13 @@ tambahkan fitur baru TANPA menghapus yang lama."
     .row { display: flex; gap: 15px; }
     .row .input-group { flex: 1; }
     
+    /* Box untuk Karakter Pendukung */
+    .support-box { background: #f0fff4; border: 1px solid #c6f6d5; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+    .support-box label { color: #2f855a; margin-bottom: 10px; }
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .support-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #2d3748; cursor: pointer; }
+    .support-item input { width: 16px; height: 16px; cursor: pointer; }
+
     .checkbox-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 20px; padding: 15px; background: #ebf8ff; border-radius: 8px; border: 1px solid #bee3f8; }
     .checkbox-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #2b6cb0; cursor: pointer; font-weight: 600; }
     .checkbox-item input { width: 18px; height: 18px; cursor: pointer; }
@@ -69,8 +87,8 @@ tambahkan fitur baru TANPA menghapus yang lama."
 <body>
 
   <div class="container">
-    <h2>🎨 Prompt Studio V16</h2>
-    <p class="subtitle">Sistem Anti-Lupa telah aktif. 66 Ide siap digunakan.</p>
+    <h2>🎨 Prompt Studio V17.2</h2>
+    <p class="subtitle">Atur komposisi, pilih banyak karakter, dan simpan.</p>
     
     <!-- DROPDOWN 66 IDE MASTER -->
     <label for="masterIdeas">🎄 66 Mega Scene Bank (Auto-Fill)</label>
@@ -172,7 +190,7 @@ tambahkan fitur baru TANPA menghapus yang lama."
     </div>
     
     <div class="input-group">
-      <label>2. Karakter Utama (Character)</label>
+      <label>2. Karakter Utama (Main Character)</label>
       <select id="selectKarakter" onchange="updateKarakter()">
         <option value="">-- Pilih Karakter (Bahasa Indonesia) --</option>
         <option value="adorable kittens wearing oversized bows and fluffy scarves">Anak Kucing Memakai Pita Raksasa & Syal</option>
@@ -186,6 +204,21 @@ tambahkan fitur baru TANPA menghapus yang lama."
         <option value="a friendly and cute T-Rex">T-Rex yang Ramah & Lucu</option>
       </select>
       <input type="text" id="karakter" placeholder="(English) Akan terisi otomatis...">
+    </div>
+
+    <!-- KARAKTER PENDUKUNG (MULTI-SELECT) -->
+    <div class="support-box">
+      <label>👥 Karakter Pendukung (Bisa pilih lebih dari 1)</label>
+      <div class="support-grid">
+        <label class="support-item"><input type="checkbox" class="support-char" value="a little kitten"> Anak Kucing</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a fluffy bunny"> Kelinci</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a tiny puppy"> Anak Anjing</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a cute teddy bear"> Beruang</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a tiny reindeer"> Rusa Kutub</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a penguin"> Penguin</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a gingerbread man"> Kue Jahe</label>
+        <label class="support-item"><input type="checkbox" class="support-char" value="a snowman"> Orang Salju</label>
+      </div>
     </div>
 
     <div class="input-group">
@@ -221,13 +254,16 @@ tambahkan fitur baru TANPA menghapus yang lama."
       </div>
     </div>
 
-    <div class="checkbox-group">
-      <label class="checkbox-item">
-        <input type="checkbox" id="addScenery" checked>
-        Tambahkan Latar Belakang Sederhana
-      </label>
+    <!-- KOMPOSISI / ZOOM -->
+    <div class="input-group" style="background: #fff5f5; border-color: #fed7d7;">
+      <label for="composition" style="color: #c53030;">📸 Ukuran Karakter (Komposisi)</label>
+      <select id="composition" style="background-color: #fff5f5; border-color: #feb2b2; color: #c53030;">
+        <option value="standard">Standar (Karakter 50% Layar)</option>
+        <option value="closeup">Ekstra Besar / Close-up (Karakter 80% Memenuhi Layar)</option>
+        <option value="environment">Lingkungan Luas (Karakter 30%, Background Detail)</option>
+      </select>
     </div>
-    
+
     <div class="custom-area">
       <div class="input-group">
         <label for="customPrompt">⚡ Custom Prompt (Opsional - Timpa semua isian)</label>
@@ -245,7 +281,7 @@ tambahkan fitur baru TANPA menghapus yang lama."
     const dbKarakter = ["a chubby cute cat", "a Corgi dog wearing an astronaut helmet", "a friendly and cute T-Rex", "adorable kittens wearing oversized bows", "cute gingerbread girls", "adorable snowmen wearing bows"];
     const dbScene = ["sleeping curled up inside a giant coffee mug", "riding a skateboard on a halfpipe ramp", "sitting beside beautifully wrapped Christmas presents", "enjoying hot chocolate topped with marshmallows"];
 
-    // === DATA LENGKAP 66 IDE (16 LAMA + 50 BARU) ===
+    // === DATA LENGKAP 66 IDE ===
     const masterIdeasData = {
       "1": { tema: "Cute & Girly Christmas", karakter: "adorable kittens wearing oversized bows and fluffy scarves", scene: "sitting beside beautifully wrapped Christmas presents" },
       "2": { tema: "Whimsical Winter Bakery", karakter: "cute gingerbread girls", scene: "decorating miniature Christmas cottages with icing, candy canes, and hearts" },
@@ -337,6 +373,9 @@ TECHNICAL REQUIREMENTS: Pure black-and-white line art ONLY. Crisp black (#000000
         document.getElementById('selectKarakter').value = '';
         document.getElementById('selectScene').value = '';
 
+        // Reset Karakter Pendukung
+        document.querySelectorAll('.support-char').forEach(cb => cb.checked = false);
+
         const statusText = document.getElementById('status');
         statusText.innerText = "✨ Ide Bank (No. " + id + ") berhasil dimuat!";
         statusText.className = "status-success";
@@ -350,6 +389,7 @@ TECHNICAL REQUIREMENTS: Pure black-and-white line art ONLY. Crisp black (#000000
       document.getElementById('selectTema').value = '';
       document.getElementById('selectKarakter').value = '';
       document.getElementById('selectScene').value = '';
+      document.querySelectorAll('.support-char').forEach(cb => cb.checked = false);
       
       document.getElementById('tema').value = dbTema[Math.floor(Math.random() * dbTema.length)];
       document.getElementById('karakter').value = dbKarakter[Math.floor(Math.random() * dbKarakter.length)];
@@ -369,7 +409,13 @@ TECHNICAL REQUIREMENTS: Pure black-and-white line art ONLY. Crisp black (#000000
       let scene = document.getElementById('scene').value.trim();
       const audiens = document.getElementById('audiens').value;
       const mood = document.getElementById('mood').value;
-      const addScenery = document.getElementById('addScenery').checked;
+      const composition = document.getElementById('composition').value;
+
+      // Ambil Karakter Pendukung
+      let supporting = [];
+      document.querySelectorAll('.support-char:checked').forEach(cb => {
+        supporting.push(cb.value);
+      });
 
       const btn = document.getElementById('btnSubmit');
       const statusText = document.getElementById('status');
@@ -383,19 +429,28 @@ TECHNICAL REQUIREMENTS: Pure black-and-white line art ONLY. Crisp black (#000000
         scene = "Custom";
       } else {
         if(!tema || !karakter || !scene) {
-          statusText.innerText = "⚠️ Lengkapi Tema, Karakter, dan Scene!";
+          statusText.innerText = "⚠️ Lengkapi Tema, Karakter Utama, dan Scene!";
           statusText.className = "status-error";
           return;
         }
 
-        promptLengkap = `Create a premium-quality coloring book page featuring ${karakter}, set in a ${tema} theme. `;
+        // Gabungkan karakter utama & pendukung
+        let charString = karakter;
+        if (supporting.length > 0) {
+          charString += ` accompanied by ${supporting.join(' and ')}`;
+        }
+
+        promptLengkap = `Create a premium-quality coloring book page featuring ${charString}, set in a ${tema} theme. `;
         promptLengkap += `The designs should feel ${mood} and appeal to ${audiens}. `;
         promptLengkap += `SCENE: ${scene}. `;
         
-        if (addScenery) {
-          promptLengkap += `COMPOSITION: Include simple background elements related to the scene. Make the main subject large with uncluttered supporting objects. `;
+        // Logika Komposisi (Zoom)
+        if (composition === 'closeup') {
+          promptLengkap += `COMPOSITION: Extreme close-up, oversized character filling 80% of the frame, prominent focal subject, minimal background details. `;
+        } else if (composition === 'environment') {
+          promptLengkap += `COMPOSITION: Wide shot, character is part of a larger environment, highly detailed background. `;
         } else {
-          promptLengkap += `COMPOSITION: Isolated character on a pure white background. No background elements. `;
+          promptLengkap += `COMPOSITION: Medium shot, character filling 50% of the frame, balanced with background details. `;
         }
 
         promptLengkap += masterRules;
@@ -425,6 +480,7 @@ TECHNICAL REQUIREMENTS: Pure black-and-white line art ONLY. Crisp black (#000000
           document.getElementById('karakter').value = '';
           document.getElementById('scene').value = '';
           document.getElementById('customPrompt').value = '';
+          document.querySelectorAll('.support-char').forEach(cb => cb.checked = false);
         } else {
           statusText.innerText = "❌ Gagal menyimpan.";
           statusText.className = "status-error";
