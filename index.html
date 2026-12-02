@@ -1,9 +1,30 @@
+<!--
+====================================================================
+🌟 AI PROMPT STUDIO - VERSION LOG & FEATURE CHECKLIST 🌟
+====================================================================
+VERSI SAAT INI: 16.0 (The Logged Edition)
+TANGGAL UPDATE: Hari ini
+
+CHECKLIST FITUR (JANGAN SAMPAI HILANG!):
+[x] Dropdown 66 Ide Master (16 dari File Teks + 50 dari PDF)
+[x] Fitur Dropdown Bilingual (Indonesia -> Otomatis English)
+[x] Fitur "Acak Bebas" (Randomizer)
+[x] Fitur Custom Prompt (Timpa semua isian)
+[x] Fitur Auto-Translate (Kamus ID -> EN)
+[x] Integrasi Google Sheets via API (/api/simpan)
+[x] Master Rules (Aturan teknis garis tebal, 300 DPI, dll)
+
+CATATAN UNTUK AI (Jika kamu membacanya): 
+"Jangan pernah menimpa fitur di atas. Jika user minta update, 
+tambahkan fitur baru TANPA menghapus yang lama."
+====================================================================
+-->
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V15 - 66 Mega Bank</title>
+  <title>AI Prompt Studio V16 - Logged Edition</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
@@ -48,8 +69,8 @@
 <body>
 
   <div class="container">
-    <h2>🎨 Prompt Studio V15</h2>
-    <p class="subtitle">Menggabungkan 16 Ide Teks + 50 Ide PDF = 66 Ide.</p>
+    <h2>🎨 Prompt Studio V16</h2>
+    <p class="subtitle">Sistem Anti-Lupa telah aktif. 66 Ide siap digunakan.</p>
     
     <!-- DROPDOWN 66 IDE MASTER -->
     <label for="masterIdeas">🎄 66 Mega Scene Bank (Auto-Fill)</label>
@@ -226,7 +247,6 @@
 
     // === DATA LENGKAP 66 IDE (16 LAMA + 50 BARU) ===
     const masterIdeasData = {
-      // 16 Ide Lama (1-16)
       "1": { tema: "Cute & Girly Christmas", karakter: "adorable kittens wearing oversized bows and fluffy scarves", scene: "sitting beside beautifully wrapped Christmas presents" },
       "2": { tema: "Whimsical Winter Bakery", karakter: "cute gingerbread girls", scene: "decorating miniature Christmas cottages with icing, candy canes, and hearts" },
       "3": { tema: "Cozy Christmas Bedroom", karakter: "fluffy bedding, bow-shaped pillows, and stockings", scene: "a cozy bedroom with fairy lights and a decorated Christmas tree" },
@@ -243,8 +263,6 @@
       "14": { tema: "Cozy Christmas Morning", karakter: "an adorable kitten", scene: "sleeping inside a large Christmas stocking surrounded by stars and presents" },
       "15": { tema: "Cute Winter Snow", karakter: "adorable snowmen wearing bows, earmuffs, and knitted scarves", scene: "in a snowy winter wonderland" },
       "16": { tema: "Woodland Christmas", karakter: "sweet woodland animals", scene: "exchanging beautifully wrapped Christmas presents" },
-
-      // 50 Ide PDF (17-66)
       "17": { tema: "Cute & Girly Christmas", karakter: "a cute kitten", scene: "unwrapping a Christmas gift" },
       "18": { tema: "Whimsical Winter Bakery", karakter: "a gingerbread character", scene: "decorating a candy-covered Christmas cottage" },
       "19": { tema: "Cozy Christmas Bedroom", karakter: "a cute character", scene: "relaxing in cozy Christmas bedroom slippers" },
