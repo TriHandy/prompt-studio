@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V6 - Mix & Match</title>
+  <title>AI Prompt Studio V7 - Bilingual</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
@@ -11,13 +11,18 @@
     h2 { color: #1a202c; text-align: center; margin-bottom: 8px; font-size: 24px; }
     .subtitle { text-align: center; color: #718096; font-size: 14px; margin-bottom: 20px; }
     
-    .random-btn { width: 100%; padding: 10px; background-color: #edf2f7; color: #4a5568; border: 1px dashed #cbd5e0; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 20px; transition: 0.2s; }
-    .random-btn:hover { background-color: #e2e8f0; color: #2d3748; }
+    .random-btn { width: 100%; padding: 12px; background-color: #e2e8f0; color: #2d3748; border: 2px dashed #cbd5e0; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 20px; transition: 0.2s; }
+    .random-btn:hover { background-color: #cbd5e0; color: #1a202c; }
 
     .input-group { margin-bottom: 15px; position: relative; }
     label { display: block; margin-bottom: 6px; color: #4a5568; font-size: 13px; font-weight: 600; }
-    input[type="text"], select { width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; color: #2d3748; transition: all 0.2s ease; background-color: #f8fafc; }
-    input[type="text"]:focus, select:focus { border-color: #4299e1; background-color: #ffffff; outline: none; box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+    
+    /* Style untuk Dropdown */
+    select { width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 14px; color: #2d3748; transition: all 0.2s ease; background-color: #f8fafc; cursor: pointer; margin-bottom: 8px; }
+    select:focus { border-color: #4299e1; outline: none; box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+    
+    /* Style untuk Input Teks (Hasil Terjemahan) */
+    input[type="text"] { width: 100%; padding: 12px 16px; border: 1.5px solid #cbd5e0; border-radius: 8px; font-size: 14px; color: #4a5568; background-color: #edf2f7; font-style: italic; }
     
     .row { display: flex; gap: 15px; }
     .row .input-group { flex: 1; }
@@ -32,66 +37,63 @@
     
     #status { text-align: center; margin-top: 20px; font-size: 14px; font-weight: 600; min-height: 20px; transition: color 0.3s ease; }
     .status-success { color: #38a169; } .status-error { color: #e53e3e; } .status-loading { color: #3182ce; }
-    .hint { font-size: 11px; color: #a0aec0; margin-top: 4px; display: block; }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h2>🎨 Prompt Generator V6</h2>
-    <p class="subtitle">Klik kotak input untuk melihat saran, atau ketik manual.</p>
+    <h2>🎨 Prompt Generator V7</h2>
+    <p class="subtitle">Pilih dalam Bahasa Indonesia, sistem otomatis menerjemahkan ke Bahasa Inggris.</p>
     
-    <button class="random-btn" onclick="acakIde()">🎲 Acak Ide (Biar Cepat)</button>
+    <button class="random-btn" onclick="acakIde()">🎲 Acak Ide (Full Bahasa Indonesia)</button>
 
-    <!-- Kolom Tema dengan Datalist (Dropdown + Free text) -->
+    <!-- Kolom Tema -->
     <div class="input-group">
-      <label for="tema">Tema Utama (Theme)</label>
-      <input type="text" id="tema" list="temaList" placeholder="Contoh: Outer Space">
-      <span class="hint">Klik kotak untuk melihat pilihan.</span>
-      <datalist id="temaList">
-        <option value="Food and Drink"></option>
-        <option value="Outer Space"></option>
-        <option value="Dinosaurs"></option>
-        <option value="Under the Sea"></option>
-        <option value="Christmas Celebration"></option>
-        <option value="Autumn Season"></option>
-        <option value="Rainy Weather"></option>
-        <option value="Magic Forest"></option>
-      </datalist>
+      <label>Tema Utama</label>
+      <select id="selectTema" onchange="updateTema()">
+        <option value="">-- Pilih Tema --</option>
+        <option value="Luar Angkasa">Luar Angkasa</option>
+        <option value="Dinosaurus">Dinosaurus</option>
+        <option value="Bawah Laut">Bawah Laut</option>
+        <option value="Perayaan Natal">Perayaan Natal</option>
+        <option value="Musim Gugur">Musim Gugur</option>
+        <option value="Hutan Ajaib">Hutan Ajaib</option>
+      </select>
+      <input type="text" id="tema" placeholder="Otomatis terisi bahasa Inggris..." readonly>
     </div>
     
-    <!-- Kolom Karakter dengan Datalist -->
+    <!-- Kolom Karakter -->
     <div class="input-group">
-      <label for="karakter">Karakter Spesifik (Character)</label>
-      <input type="text" id="karakter" list="karakterList" placeholder="Contoh: a chubby cute cat">
-      <span class="hint">Klik kotak untuk melihat pilihan.</span>
-      <datalist id="karakterList">
-        <option value="a chubby cute cat"></option>
-        <option value="a Corgi dog wearing an astronaut helmet"></option>
-        <option value="a chubby bear wearing a chef hat"></option>
-        <option value="a friendly and cute T-Rex"></option>
-        <option value="a little mermaid with long hair"></option>
-        <option value="a cute yellow duck"></option>
-        <option value="a squirrel with a fluffy tail"></option>
-        <option value="a sleepy sloth"></option>
-      </datalist>
+      <label>Karakter Spesifik</label>
+      <select id="selectKarakter" onchange="updateKarakter()">
+        <option value="">-- Pilih Karakter --</option>
+        <option value="Kucing Gemuk">Kucing Gemuk</option>
+        <option value="Anjing Corgi Astronot">Anjing Corgi Astronot</option>
+        <option value="Beruang Chef">Beruang Chef</option>
+        <option value="T-Rex Ramah">T-Rex Ramah</option>
+        <option value="Putri Duyung">Putri Duyung</option>
+        <option value="Bebek Kuning">Bebek Kuning</option>
+        <option value="Tupai Ekor Tebal">Tupai Ekor Tebal</option>
+        <option value="Kungkang Ngantuk">Kungkang Ngantuk</option>
+      </select>
+      <input type="text" id="karakter" placeholder="Otomatis terisi bahasa Inggris..." readonly>
     </div>
 
-    <!-- Kolom Scene dengan Datalist -->
+    <!-- Kolom Scene -->
     <div class="input-group">
-      <label for="scene">Aksi / Scene</label>
-      <input type="text" id="scene" list="sceneList" placeholder="Contoh: sleeping curled up inside a giant coffee mug">
-      <span class="hint">Klik kotak untuk melihat pilihan.</span>
-      <datalist id="sceneList">
-        <option value="sleeping curled up inside a giant coffee mug"></option>
-        <option value="planting a flag on the moon surface"></option>
-        <option value="riding a skateboard on a halfpipe ramp"></option>
-        <option value="holding a giant pink donut"></option>
-        <option value="leaning on a rock while combing hair"></option>
-        <option value="wearing a raincoat and holding an umbrella"></option>
-        <option value="collecting fallen maple leaves"></option>
-        <option value="reading a book in a cozy blanket fort"></option>
-      </datalist>
+      <label>Aksi / Scene</label>
+      <select id="selectScene" onchange="updateScene()">
+        <option value="">-- Pilih Aksi --</option>
+        <option value="Tidur di Cangkir Kopi Raksasa">Tidur di Cangkir Kopi Raksasa</option>
+        <option value="Menancapkan Bendera di Bulan">Menancapkan Bendera di Bulan</option>
+        <option value="Main Skateboard di Trek Melengkung">Main Skateboard di Trek Melengkung</option>
+        <option value="Memegang Donat Pink Raksasa">Memegang Donat Pink Raksasa</option>
+        <option value="Bersandar di Batu Karang">Bersandar di Batu Karang</option>
+        <option value="Memakai Jas Hujan">Memakai Jas Hujan</option>
+        <option value="Mengumpulkan Daun Maple">Mengumpulkan Daun Maple</option>
+        <option value="Baca Buku di Bawah Selimut">Baca Buku di Bawah Selimut</option>
+      </select>
+      <input type="text" id="scene" placeholder="Otomatis terisi bahasa Inggris..." readonly>
     </div>
 
     <div class="row">
@@ -130,27 +132,77 @@
   </div>
 
   <script>
-    // DATABASE UNTUK TOMBOL ACAK
-    const dbTema = ["Food and Drink", "Outer Space", "Dinosaurs", "Under the Sea", "Christmas Celebration", "Autumn Season", "Magic Forest"];
-    const dbKarakter = ["a chubby cute cat", "a Corgi dog wearing an astronaut helmet", "a chubby bear wearing a chef hat", "a friendly and cute T-Rex", "a little mermaid with long hair", "a sleepy sloth"];
-    const dbScene = ["sleeping curled up inside a giant coffee mug", "planting a flag on the moon surface", "riding a skateboard on a halfpipe ramp", "holding a giant pink donut", "reading a book in a cozy blanket fort", "eating a giant slice of pizza"];
+    // KAMUS TERJEMAHAN (INDONESIA -> INGGRIS)
+    const kamus = {
+      tema: {
+        "Luar Angkasa": "Outer Space",
+        "Dinosaurus": "Dinosaurs",
+        "Bawah Laut": "Under the Sea",
+        "Perayaan Natal": "Christmas Celebration",
+        "Musim Gugur": "Autumn Season",
+        "Hutan Ajaib": "Magic Forest"
+      },
+      karakter: {
+        "Kucing Gemuk": "a chubby cute cat",
+        "Anjing Corgi Astronot": "a Corgi dog wearing an astronaut helmet",
+        "Beruang Chef": "a chubby bear wearing a chef hat",
+        "T-Rex Ramah": "a friendly and cute T-Rex",
+        "Putri Duyung": "a little mermaid with long hair",
+        "Bebek Kuning": "a cute yellow duck",
+        "Tupai Ekor Tebal": "a squirrel with a fluffy tail",
+        "Kungkang Ngantuk": "a sleepy sloth"
+      },
+      scene: {
+        "Tidur di Cangkir Kopi Raksasa": "sleeping curled up inside a giant coffee mug",
+        "Menancapkan Bendera di Bulan": "planting a flag on the moon surface",
+        "Main Skateboard di Trek Melengkung": "riding a skateboard on a halfpipe ramp",
+        "Memegang Donat Pink Raksasa": "holding a giant pink donut",
+        "Bersandar di Batu Karang": "leaning on a rock while combing hair",
+        "Memakai Jas Hujan": "wearing a raincoat and holding an umbrella",
+        "Mengumpulkan Daun Maple": "collecting fallen maple leaves",
+        "Baca Buku di Bawah Selimut": "reading a book in a cozy blanket fort"
+      }
+    };
 
+    // FUNGSI UPDATE INPUT SAAT DROPDOWN DIPILIH
+    function updateTema() {
+      const val = document.getElementById('selectTema').value;
+      document.getElementById('tema').value = kamus.tema[val] || '';
+    }
+    function updateKarakter() {
+      const val = document.getElementById('selectKarakter').value;
+      document.getElementById('karakter').value = kamus.karakter[val] || '';
+    }
+    function updateScene() {
+      const val = document.getElementById('selectScene').value;
+      document.getElementById('scene').value = kamus.scene[val] || '';
+    }
+
+    // FUNGSI ACAK IDE
     function acakIde() {
-      // Pilih acak dari array
-      const randTema = dbTema[Math.floor(Math.random() * dbTema.length)];
-      const randKarakter = dbKarakter[Math.floor(Math.random() * dbKarakter.length)];
-      const randScene = dbScene[Math.floor(Math.random() * dbScene.length)];
+      const keysTema = Object.keys(kamus.tema);
+      const keysKarakter = Object.keys(kamus.karakter);
+      const keysScene = Object.keys(kamus.scene);
 
-      // Isi ke form
-      document.getElementById('tema').value = randTema;
-      document.getElementById('karakter').value = randKarakter;
-      document.getElementById('scene').value = randScene;
+      const randTema = keysTema[Math.floor(Math.random() * keysTema.length)];
+      const randKarakter = keysKarakter[Math.floor(Math.random() * keysKarakter.length)];
+      const randScene = keysScene[Math.floor(Math.random() * keysScene.length)];
 
-      // Beri efek visual singkat
+      // Set Dropdown
+      document.getElementById('selectTema').value = randTema;
+      document.getElementById('selectKarakter').value = randKarakter;
+      document.getElementById('selectScene').value = randScene;
+
+      // Set Input Text (Terjemahan)
+      updateTema();
+      updateKarakter();
+      updateScene();
+
+      // Efek visual
       const statusText = document.getElementById('status');
-      statusText.innerText = "🎲 Ide diacak! Silakan edit jika perlu.";
+      statusText.innerText = "🎲 Ide diacak! Cek teks bahasa Inggrisnya di bawah.";
       statusText.className = "status-loading";
-      setTimeout(() => { statusText.innerText = ""; }, 2000);
+      setTimeout(() => { statusText.innerText = ""; }, 3000);
     }
 
     async function kirim() {
@@ -167,12 +219,12 @@
       const statusText = document.getElementById('status');
       
       if(!tema || !karakter || !scene) {
-        statusText.innerText = "⚠️ Isi Tema, Karakter, dan Scene!";
+        statusText.innerText = "⚠️ Pilih Tema, Karakter, dan Scene terlebih dahulu!";
         statusText.className = "status-error";
         return;
       }
 
-      // SUSUN PROMPT (Bahasa Inggris)
+      // SUSUN PROMPT FULL ENGLISH (Gaya Glowithgia PDF)
       let promptLengkap = `Create a premium-quality ${tema} coloring book featuring ${karakter} illustrations for ${audiens}. `;
       promptLengkap += `ART STYLE: Use bold-and-easy line art with thick, smooth, rounded black outlines. `;
       promptLengkap += `The designs should feel ${mood}. Feature ${karakter} with expressive faces. `;
@@ -203,10 +255,13 @@
         });
 
         if(response.ok) {
-          statusText.innerText = "✅ Prompt Premium berhasil disimpan!";
+          statusText.innerText = "✅ Prompt Premium (English) berhasil disimpan!";
           statusText.className = "status-success";
           
-          // Kosongkan form setelah sukses
+          // Reset form
+          document.getElementById('selectTema').value = '';
+          document.getElementById('selectKarakter').value = '';
+          document.getElementById('selectScene').value = '';
           document.getElementById('tema').value = '';
           document.getElementById('karakter').value = '';
           document.getElementById('scene').value = '';
