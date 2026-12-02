@@ -3,246 +3,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V7 - Bilingual</title>
+  <title>AI Prompt Studio V8 - Christmas Master</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-    .container { background-color: #ffffff; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px; }
+    .container { background-color: #ffffff; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); width: 100%; max-width: 550px; }
     h2 { color: #1a202c; text-align: center; margin-bottom: 8px; font-size: 24px; }
-    .subtitle { text-align: center; color: #718096; font-size: 14px; margin-bottom: 20px; }
+    .subtitle { text-align: center; color: #718096; font-size: 14px; margin-bottom: 25px; line-height: 1.5; }
     
-    .random-btn { width: 100%; padding: 12px; background-color: #e2e8f0; color: #2d3748; border: 2px dashed #cbd5e0; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 20px; transition: 0.2s; }
-    .random-btn:hover { background-color: #cbd5e0; color: #1a202c; }
-
-    .input-group { margin-bottom: 15px; position: relative; }
-    label { display: block; margin-bottom: 6px; color: #4a5568; font-size: 13px; font-weight: 600; }
+    .input-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; color: #2b6cb0; font-size: 14px; font-weight: 700; }
     
-    /* Style untuk Dropdown */
-    select { width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 14px; color: #2d3748; transition: all 0.2s ease; background-color: #f8fafc; cursor: pointer; margin-bottom: 8px; }
+    select { width: 100%; padding: 14px 16px; border: 2px solid #bee3f8; border-radius: 8px; font-size: 14px; color: #2d3748; transition: all 0.2s ease; background-color: #ebf8ff; cursor: pointer; }
     select:focus { border-color: #4299e1; outline: none; box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+
+    .preview-box { background-color: #f7fafc; border: 1px dashed #cbd5e0; padding: 15px; border-radius: 8px; font-size: 12px; color: #4a5568; margin-bottom: 20px; max-height: 150px; overflow-y: auto; line-height: 1.6; }
+    .preview-box strong { color: #2d3748; display: block; margin-bottom: 5px; }
     
-    /* Style untuk Input Teks (Hasil Terjemahan) */
-    input[type="text"] { width: 100%; padding: 12px 16px; border: 1.5px solid #cbd5e0; border-radius: 8px; font-size: 14px; color: #4a5568; background-color: #edf2f7; font-style: italic; }
+    button { width: 100%; padding: 16px; background: linear-gradient(135deg, #38b2ac 0%, #2c7a7b 100%); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(56, 178, 172, 0.3); }
+    button:hover { background: linear-gradient(135deg, #319795 0%, #234e52 100%); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(56, 178, 172, 0.4); }
+    button:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; box-shadow: none; }
     
-    .row { display: flex; gap: 15px; }
-    .row .input-group { flex: 1; }
-    
-    .checkbox-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .checkbox-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4a5568; cursor: pointer; }
-    .checkbox-item input { width: 18px; height: 18px; cursor: pointer; }
-    
-    button.submit-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(76, 175, 80, 0.3); }
-    button.submit-btn:hover { background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4); }
-    button.submit-btn:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; box-shadow: none; }
-    
-    #status { text-align: center; margin-top: 20px; font-size: 14px; font-weight: 600; min-height: 20px; transition: color 0.3s ease; }
+    #status { text-align: center; margin-top: 20px; font-size: 14px; font-weight: 600; min-height: 20px; }
     .status-success { color: #38a169; } .status-error { color: #e53e3e; } .status-loading { color: #3182ce; }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h2>🎨 Prompt Generator V7</h2>
-    <p class="subtitle">Pilih dalam Bahasa Indonesia, sistem otomatis menerjemahkan ke Bahasa Inggris.</p>
+    <h2>🎄 Christmas Girly Master Prompt</h2>
+    <p class="subtitle">Pilih 1 dari 16 Ide Scene Premium. Sistem akan otomatis membungkusnya dengan aturan teknis dari file Master Anda.</p>
     
-    <button class="random-btn" onclick="acakIde()">🎲 Acak Ide (Full Bahasa Indonesia)</button>
-
-    <!-- Kolom Tema -->
     <div class="input-group">
-      <label>Tema Utama</label>
-      <select id="selectTema" onchange="updateTema()">
-        <option value="">-- Pilih Tema --</option>
-        <option value="Luar Angkasa">Luar Angkasa</option>
-        <option value="Dinosaurus">Dinosaurus</option>
-        <option value="Bawah Laut">Bawah Laut</option>
-        <option value="Perayaan Natal">Perayaan Natal</option>
-        <option value="Musim Gugur">Musim Gugur</option>
-        <option value="Hutan Ajaib">Hutan Ajaib</option>
+      <label for="selectIde">Pilih Ide Scene (Bahasa Indonesia):</label>
+      <select id="selectIde" onchange="tampilkanPreview()">
+        <option value="">-- Pilih Ide Cerita --</option>
+        <option value="0">1. Kucing lucu memakai pita raksasa & syal di samping kado</option>
+        <option value="1">2. Gadis roti jahe menghias rumah Natal mungil</option>
+        <option value="2">3. Kamar tidur Natal dengan tempat tidur empuk & bantal bentuk pita</option>
+        <option value="3">4. Toko roti musim dingin dengan kue bentuk hati & kue jahe</option>
+        <option value="4">5. Kelinci lucu menikmati cokelat panas marshmallow di cangkir raksasa</option>
+        <option value="5">6. Adegan belanja Natal dengan tas kado berhias pita & sepatu bot</option>
+        <option value="6">7. Pondok salju nyaman dengan jendela bentuk hati & karangan bunga</option>
+        <option value="7">8. Beruang lucu pakai penutup telinga & syal rajut menghias pohon Natal</option>
+        <option value="8">9. Meja rias Natal cantik dengan botol parfum & aksesoris</option>
+        <option value="9">10. Pesta piyama Natal bersama teman hewan lucu & kue</option>
+        <option value="10">11. Kafe Natal menawan dengan latte roti jahe & jendela bersalju</option>
+        <option value="11">12. Desa Natal mungil dengan toko lucu & orang-orangan salju</option>
+        <option value="12">13. Pakaian musim dingin lucu dipajang di rak lemari</option>
+        <option value="13">14. Anak kucing tidur di dalam kaus kaki Natal raksasa</option>
+        <option value="14">15. Piknik musim dingin romantis dengan kue bentuk hati</option>
+        <option value="15">16. Pasar Natal meriah dengan roti jahe & pita</option>
       </select>
-      <input type="text" id="tema" placeholder="Otomatis terisi bahasa Inggris..." readonly>
-    </div>
-    
-    <!-- Kolom Karakter -->
-    <div class="input-group">
-      <label>Karakter Spesifik</label>
-      <select id="selectKarakter" onchange="updateKarakter()">
-        <option value="">-- Pilih Karakter --</option>
-        <option value="Kucing Gemuk">Kucing Gemuk</option>
-        <option value="Anjing Corgi Astronot">Anjing Corgi Astronot</option>
-        <option value="Beruang Chef">Beruang Chef</option>
-        <option value="T-Rex Ramah">T-Rex Ramah</option>
-        <option value="Putri Duyung">Putri Duyung</option>
-        <option value="Bebek Kuning">Bebek Kuning</option>
-        <option value="Tupai Ekor Tebal">Tupai Ekor Tebal</option>
-        <option value="Kungkang Ngantuk">Kungkang Ngantuk</option>
-      </select>
-      <input type="text" id="karakter" placeholder="Otomatis terisi bahasa Inggris..." readonly>
     </div>
 
-    <!-- Kolom Scene -->
-    <div class="input-group">
-      <label>Aksi / Scene</label>
-      <select id="selectScene" onchange="updateScene()">
-        <option value="">-- Pilih Aksi --</option>
-        <option value="Tidur di Cangkir Kopi Raksasa">Tidur di Cangkir Kopi Raksasa</option>
-        <option value="Menancapkan Bendera di Bulan">Menancapkan Bendera di Bulan</option>
-        <option value="Main Skateboard di Trek Melengkung">Main Skateboard di Trek Melengkung</option>
-        <option value="Memegang Donat Pink Raksasa">Memegang Donat Pink Raksasa</option>
-        <option value="Bersandar di Batu Karang">Bersandar di Batu Karang</option>
-        <option value="Memakai Jas Hujan">Memakai Jas Hujan</option>
-        <option value="Mengumpulkan Daun Maple">Mengumpulkan Daun Maple</option>
-        <option value="Baca Buku di Bawah Selimut">Baca Buku di Bawah Selimut</option>
-      </select>
-      <input type="text" id="scene" placeholder="Otomatis terisi bahasa Inggris..." readonly>
-    </div>
-
-    <div class="row">
-      <div class="input-group">
-        <label for="audiens">Target Audiens</label>
-        <select id="audiens">
-          <option value="adults and teens">Dewasa & Remaja</option>
-          <option value="kids and toddlers">Anak-anak</option>
-          <option value="general audience">Umum</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label for="mood">Mood / Gaya</label>
-        <select id="mood">
-          <option value="cozy and festive">Cozy & Festive</option>
-          <option value="playful and cute">Playful & Cute</option>
-          <option value="bold and easy">Bold & Easy</option>
-        </select>
-      </div>
-    </div>
-
-    <label>Pengaturan Tambahan</label>
-    <div class="checkbox-group">
-      <label class="checkbox-item">
-        <input type="checkbox" id="noMotion">
-        Tanpa Garis Aksi (Static Pose)
-      </label>
-      <label class="checkbox-item">
-        <input type="checkbox" id="addScenery">
-        Tambahkan Latar Belakang Sederhana
-      </label>
+    <div class="preview-box">
+      <strong>Preview Prompt (English):</strong>
+      <span id="previewText">Pilih ide di atas untuk melihat prompt final...</span>
     </div>
     
-    <button id="btnSubmit" class="submit-btn" onclick="kirim()">Generate Prompt & Simpan</button>
+    <button id="btnSubmit" onclick="kirim()">Generate & Simpan ke Sheets</button>
     <p id="status"></p>
   </div>
 
   <script>
-    // KAMUS TERJEMAHAN (INDONESIA -> INGGRIS)
-    const kamus = {
-      tema: {
-        "Luar Angkasa": "Outer Space",
-        "Dinosaurus": "Dinosaurs",
-        "Bawah Laut": "Under the Sea",
-        "Perayaan Natal": "Christmas Celebration",
-        "Musim Gugur": "Autumn Season",
-        "Hutan Ajaib": "Magic Forest"
-      },
-      karakter: {
-        "Kucing Gemuk": "a chubby cute cat",
-        "Anjing Corgi Astronot": "a Corgi dog wearing an astronaut helmet",
-        "Beruang Chef": "a chubby bear wearing a chef hat",
-        "T-Rex Ramah": "a friendly and cute T-Rex",
-        "Putri Duyung": "a little mermaid with long hair",
-        "Bebek Kuning": "a cute yellow duck",
-        "Tupai Ekor Tebal": "a squirrel with a fluffy tail",
-        "Kungkang Ngantuk": "a sleepy sloth"
-      },
-      scene: {
-        "Tidur di Cangkir Kopi Raksasa": "sleeping curled up inside a giant coffee mug",
-        "Menancapkan Bendera di Bulan": "planting a flag on the moon surface",
-        "Main Skateboard di Trek Melengkung": "riding a skateboard on a halfpipe ramp",
-        "Memegang Donat Pink Raksasa": "holding a giant pink donut",
-        "Bersandar di Batu Karang": "leaning on a rock while combing hair",
-        "Memakai Jas Hujan": "wearing a raincoat and holding an umbrella",
-        "Mengumpulkan Daun Maple": "collecting fallen maple leaves",
-        "Baca Buku di Bawah Selimut": "reading a book in a cozy blanket fort"
+    // 16 IDE DARI FILE TEKS ANDA (Diterjemahkan ke English untuk AI)
+    const ideScenes = [
+      "Adorable kittens wearing oversized bows and fluffy scarves, sitting beside beautifully wrapped Christmas presents",
+      "Cute gingerbread girls decorating miniature Christmas cottages with icing, candy canes, and hearts",
+      "A cozy Christmas bedroom with fluffy bedding, bow-shaped pillows, stockings, fairy lights, and a decorated tree",
+      "A whimsical winter bakery filled with heart-shaped cookies, gingerbread treats, cupcakes, and festive pastries",
+      "Cute bunny characters enjoying hot chocolate topped with marshmallows in oversized mugs",
+      "A girly Christmas shopping scene featuring ribbon-covered gift bags, winter boots, mittens, and festive storefronts",
+      "A cozy snowy cottage with heart-shaped windows, wreaths, bows, and softly rounded snow-covered rooftops",
+      "A cute teddy bear wearing earmuffs and a knitted scarf while decorating a miniature Christmas tree",
+      "An adorable Christmas vanity filled with perfume bottles, bows, hair accessories, candles, and festive decorations",
+      "A sweet holiday pajama party with cute animal friends, fluffy slippers, Christmas cookies, and cozy blankets",
+      "A charming Christmas café with gingerbread lattes, pastries, bows, decorative mugs, and snow outside the window",
+      "A tiny Christmas village featuring whimsical shops, miniature snowmen, gift stalls, and decorated lamp posts",
+      "Cute winter outfits displayed on a wardrobe rack, including fluffy coats, earmuffs, bows, boots, and knitted accessories",
+      "An adorable kitten sleeping inside a large Christmas stocking surrounded by stars and presents",
+      "A romantic winter picnic with heart-shaped cookies, thermoses, fluffy cushions, and snow-covered trees",
+      "A festive Christmas market selling gingerbread, ribbons, hot chocolate, and handmade ornaments"
+    ];
+
+    // ATURAN TEKNIS KETAT DARI FILE TEKS ANDA
+    const masterRules = `Create a beautiful, premium-quality cute and girly Christmas winter-themed coloring book illustration. 
+ART STYLE & AESTHETIC: Adorable, whimsical, soft, cozy, and ultra-cute aesthetic. A combination of kawaii, coquette, Scandinavian winter charm, and playful storybook illustration. Rounded, slightly chubby characters with sweet expressions. Oversized satin bows, ribbons, heart-shaped decorations, fluffy accessories, stars, snowflakes, and adorable Christmas details. 
+ILLUSTRATION REQUIREMENTS: Pure black-and-white line art ONLY. Thick, smooth, clean, consistent black outlines. Large, clearly defined enclosed areas that are satisfying and easy to color. Moderate detail, avoiding tiny repetitive patterns. NO grayscale, NO shading, NO gradients, NO hatching, NO colored areas, NO filled black backgrounds, NO shadows. Crisp, high-resolution, print-ready artwork. Well-proportioned objects, clean shapes, and smooth organic curves. 
+COMPOSITION: One unique scene per page. Main subjects should be large and visually engaging. Avoid huge empty spaces. No text, lettering, watermarks, signatures, logos, or page numbers. 
+TECHNICAL: Pure white (#FFFFFF) background. Solid black (#000000) outlines. Smooth, polished vector-like line quality suitable for printing at 300 DPI.`;
+
+    function dapatkanPromptLengkap(index) {
+      if (index === "") return "";
+      return masterRules + `\n\nSPECIFIC SCENE TO DRAW: ${ideScenes[index]}.`;
+    }
+
+    function tampilkanPreview() {
+      const index = document.getElementById('selectIde').value;
+      const preview = document.getElementById('previewText');
+      
+      if (index === "") {
+        preview.innerText = "Pilih ide di atas untuk melihat prompt final...";
+      } else {
+        preview.innerText = dapatkanPromptLengkap(index);
       }
-    };
-
-    // FUNGSI UPDATE INPUT SAAT DROPDOWN DIPILIH
-    function updateTema() {
-      const val = document.getElementById('selectTema').value;
-      document.getElementById('tema').value = kamus.tema[val] || '';
-    }
-    function updateKarakter() {
-      const val = document.getElementById('selectKarakter').value;
-      document.getElementById('karakter').value = kamus.karakter[val] || '';
-    }
-    function updateScene() {
-      const val = document.getElementById('selectScene').value;
-      document.getElementById('scene').value = kamus.scene[val] || '';
-    }
-
-    // FUNGSI ACAK IDE
-    function acakIde() {
-      const keysTema = Object.keys(kamus.tema);
-      const keysKarakter = Object.keys(kamus.karakter);
-      const keysScene = Object.keys(kamus.scene);
-
-      const randTema = keysTema[Math.floor(Math.random() * keysTema.length)];
-      const randKarakter = keysKarakter[Math.floor(Math.random() * keysKarakter.length)];
-      const randScene = keysScene[Math.floor(Math.random() * keysScene.length)];
-
-      // Set Dropdown
-      document.getElementById('selectTema').value = randTema;
-      document.getElementById('selectKarakter').value = randKarakter;
-      document.getElementById('selectScene').value = randScene;
-
-      // Set Input Text (Terjemahan)
-      updateTema();
-      updateKarakter();
-      updateScene();
-
-      // Efek visual
-      const statusText = document.getElementById('status');
-      statusText.innerText = "🎲 Ide diacak! Cek teks bahasa Inggrisnya di bawah.";
-      statusText.className = "status-loading";
-      setTimeout(() => { statusText.innerText = ""; }, 3000);
     }
 
     async function kirim() {
-      const tema = document.getElementById('tema').value.trim();
-      const karakter = document.getElementById('karakter').value.trim();
-      const scene = document.getElementById('scene').value.trim();
-      const audiens = document.getElementById('audiens').value;
-      const mood = document.getElementById('mood').value;
+      const index = document.getElementById('selectIde').value;
       
-      const noMotion = document.getElementById('noMotion').checked;
-      const addScenery = document.getElementById('addScenery').checked;
-
-      const btn = document.getElementById('btnSubmit');
-      const statusText = document.getElementById('status');
-      
-      if(!tema || !karakter || !scene) {
-        statusText.innerText = "⚠️ Pilih Tema, Karakter, dan Scene terlebih dahulu!";
+      if(index === "") {
+        const statusText = document.getElementById('status');
+        statusText.innerText = "⚠️ Pilih salah satu ide terlebih dahulu!";
         statusText.className = "status-error";
         return;
       }
 
-      // SUSUN PROMPT FULL ENGLISH (Gaya Glowithgia PDF)
-      let promptLengkap = `Create a premium-quality ${tema} coloring book featuring ${karakter} illustrations for ${audiens}. `;
-      promptLengkap += `ART STYLE: Use bold-and-easy line art with thick, smooth, rounded black outlines. `;
-      promptLengkap += `The designs should feel ${mood}. Feature ${karakter} with expressive faces. `;
-      promptLengkap += `SCENE: ${scene}. `;
+      const promptLengkap = dapatkanPromptLengkap(index);
       
-      if (noMotion) { promptLengkap += `No motion lines, static pose. `; }
+      // Kita isi Tema, Karakter, Scene di Google Sheets dengan penanda agar rapi
+      const tema = "Cute & Girly Christmas";
+      const karakter = "Kawaii / Coquette Characters";
+      const scene = "Scene " + (parseInt(index) + 1); // Contoh: Scene 1
 
-      if (addScenery) {
-        promptLengkap += `COMPOSITION: Include simple background elements related to the scene. Make the main subject large with uncluttered supporting objects. `;
-      } else {
-        promptLengkap += `COMPOSITION: Isolated character on a pure white background. No background elements. `;
-      }
-
-      promptLengkap += `TECHNICAL: Pure black (#000000) outlines on pure white (#FFFFFF). No color, gray, gradients, shading, textures, shadows, filled black backgrounds or hatching. `;
-      promptLengkap += `Crisp, polished linework suitable for printing at 300 DPI. `;
-      promptLengkap += `No words, logos, multi-panel grids or multiple scenes on a page.`;
-
-      statusText.innerText = "⏳ Menyimpan...";
+      const btn = document.getElementById('btnSubmit');
+      const statusText = document.getElementById('status');
+      
+      statusText.innerText = "⏳ Menyimpan Master Prompt...";
       statusText.className = "status-loading";
       btn.disabled = true;
       btn.innerText = "Loading...";
@@ -255,18 +143,12 @@
         });
 
         if(response.ok) {
-          statusText.innerText = "✅ Prompt Premium (English) berhasil disimpan!";
+          statusText.innerText = "✅ Master Prompt berhasil disimpan!";
           statusText.className = "status-success";
           
-          // Reset form
-          document.getElementById('selectTema').value = '';
-          document.getElementById('selectKarakter').value = '';
-          document.getElementById('selectScene').value = '';
-          document.getElementById('tema').value = '';
-          document.getElementById('karakter').value = '';
-          document.getElementById('scene').value = '';
-          document.getElementById('noMotion').checked = false;
-          document.getElementById('addScenery').checked = false;
+          // Reset
+          document.getElementById('selectIde').value = '';
+          document.getElementById('previewText').innerText = "Pilih ide di atas untuk melihat prompt final...";
         } else {
           statusText.innerText = "❌ Gagal menyimpan.";
           statusText.className = "status-error";
@@ -276,7 +158,7 @@
          statusText.className = "status-error";
       } finally {
         btn.disabled = false;
-        btn.innerText = "Generate Prompt & Simpan";
+        btn.innerText = "Generate & Simpan ke Sheets";
       }
     }
   </script>
