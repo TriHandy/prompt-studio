@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V2</title>
+  <title>AI Prompt Studio V3 - Glowithgia Style</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-    .container { background-color: #ffffff; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); width: 100%; max-width: 480px; }
+    .container { background-color: #ffffff; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); width: 100%; max-width: 500px; }
     h2 { color: #1a202c; text-align: center; margin-bottom: 8px; font-size: 24px; }
     .subtitle { text-align: center; color: #718096; font-size: 14px; margin-bottom: 25px; }
     .input-group { margin-bottom: 15px; }
     label { display: block; margin-bottom: 6px; color: #4a5568; font-size: 13px; font-weight: 600; }
-    input[type="text"] { width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; color: #2d3748; transition: all 0.2s ease; background-color: #f8fafc; }
-    input[type="text"]:focus { border-color: #4299e1; background-color: #ffffff; outline: none; box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
-    
-    /* Style untuk Checkbox */
+    input[type="text"], select { width: 100%; padding: 12px 16px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 15px; color: #2d3748; transition: all 0.2s ease; background-color: #f8fafc; }
+    input[type="text"]:focus, select:focus { border-color: #4299e1; background-color: #ffffff; outline: none; box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2); }
+    .row { display: flex; gap: 15px; }
+    .row .input-group { flex: 1; }
     .checkbox-group { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
     .checkbox-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4a5568; cursor: pointer; }
     .checkbox-item input { width: 18px; height: 18px; cursor: pointer; }
-    
     button { width: 100%; padding: 14px; background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(76, 175, 80, 0.3); }
     button:hover { background: linear-gradient(135deg, #43A047 0%, #1B5E20 100%); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4); }
     button:disabled { background: #cbd5e0; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -30,23 +29,43 @@
 <body>
 
   <div class="container">
-    <h2>🎨 Prompt Generator V2</h2>
-    <p class="subtitle">Atur detail halaman mewarnai Anda.</p>
+    <h2>🎨 Prompt Generator V3</h2>
+    <p class="subtitle">Didukung oleh struktur "Glowithgia Master Template".</p>
     
     <div class="input-group">
       <label for="tema">Tema Utama</label>
-      <input type="text" id="tema" placeholder="Contoh: Hewan, Luar Angkasa">
+      <input type="text" id="tema" placeholder="Contoh: Hewan, Luar Angkasa, Liburan">
     </div>
+    
     <div class="input-group">
-      <label for="karakter">Karakter</label>
-      <input type="text" id="karakter" placeholder="Contoh: Kelinci Chubby, Kucing Astronot">
-    </div>
-    <div class="input-group">
-      <label for="scene">Aksi / Scene</label>
-      <input type="text" id="scene" placeholder="Contoh: Makan Wortel, Melambaikan Tangan">
+      <label for="karakter">Karakter Spesifik</label>
+      <input type="text" id="karakter" placeholder="Contoh: Kelinci Chubby dengan syal merah">
     </div>
 
-    <!-- FITUR BARU: Opsi Tambahan -->
+    <div class="input-group">
+      <label for="scene">Aksi / Scene</label>
+      <input type="text" id="scene" placeholder="Contoh: Makan Wortel di kebun">
+    </div>
+
+    <div class="row">
+      <div class="input-group">
+        <label for="audiens">Target Audiens</label>
+        <select id="audiens">
+          <option value="adults and teens">Dewasa & Remaja</option>
+          <option value="kids and toddlers">Anak-anak</option>
+          <option value="general audience">Umum</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="mood">Mood / Gaya</label>
+        <select id="mood">
+          <option value="cozy and festive">Cozy & Festive</option>
+          <option value="playful and cute">Playful & Cute</option>
+          <option value="bold and easy">Bold & Easy</option>
+        </select>
+      </div>
+    </div>
+
     <label>Pengaturan Tambahan</label>
     <div class="checkbox-group">
       <label class="checkbox-item">
@@ -59,7 +78,7 @@
       </label>
     </div>
     
-    <button id="btnSubmit" onclick="kirim()">Generate & Simpan</button>
+    <button id="btnSubmit" onclick="kirim()">Generate Prompt & Simpan</button>
     <p id="status"></p>
   </div>
 
@@ -68,6 +87,8 @@
       const tema = document.getElementById('tema').value.trim();
       const karakter = document.getElementById('karakter').value.trim();
       const scene = document.getElementById('scene').value.trim();
+      const audiens = document.getElementById('audiens').value;
+      const mood = document.getElementById('mood').value;
       
       const noMotion = document.getElementById('noMotion').checked;
       const addScenery = document.getElementById('addScenery').checked;
@@ -75,27 +96,37 @@
       const btn = document.getElementById('btnSubmit');
       const statusText = document.getElementById('status');
       
-      // Validasi form kosong
       if(!tema || !karakter || !scene) {
         statusText.innerText = "⚠️ Isi Tema, Karakter, dan Scene!";
         statusText.className = "status-error";
         return;
       }
 
-      // LOGIKA PROMPT DINAMIS
-      let promptLengkap = `Create a coloring book page. Theme: ${tema}. Character: ${karakter}. Scene: ${scene}. Style: bold black outlines, pure white background, no shading, no color.`;
-
-      // Cek Checkbox "Tanpa Garis Aksi"
-      if (noMotion) {
-        promptLengkap += ` No motion lines, static pose, isolated character.`;
-      }
+      // ==========================================
+      // LOGIKA PROMPT DARI PDF GLOWITHGIA (TEMPLATE 02/01 HYBRID)
+      // ==========================================
       
-      // Cek Checkbox "Latar Belakang"
-      if (addScenery) {
-        promptLengkap += ` Include simple background elements related to the scene.`;
-      } else {
-        promptLengkap += ` Isolated character, no background elements, solid white background.`;
+      let promptLengkap = `Create a premium-quality ${tema} coloring book featuring ${karakter} illustrations for ${audiens}. `;
+      
+      promptLengkap += `ART STYLE: Use bold-and-easy line art with thick, smooth, rounded black outlines. `;
+      promptLengkap += `The designs should feel ${mood}. Feature ${karakter} with expressive faces. `;
+      
+      promptLengkap += `SCENE: ${scene}. `;
+      
+      if (noMotion) {
+        promptLengkap += `No motion lines, static pose. `;
       }
+
+      if (addScenery) {
+        promptLengkap += `COMPOSITION: Include simple background elements related to the scene. Make the main subject large with uncluttered supporting objects. `;
+      } else {
+        promptLengkap += `COMPOSITION: Isolated character on a pure white background. No background elements. `;
+      }
+
+      // Technical constraints from PDF (Sangat penting untuk cetak)
+      promptLengkap += `TECHNICAL: Pure black (#000000) outlines on pure white (#FFFFFF). No color, gray, gradients, shading, textures, shadows, filled black backgrounds or hatching. `;
+      promptLengkap += `Crisp, polished linework suitable for printing at 300 DPI. `;
+      promptLengkap += `No words, logos, multi-panel grids or multiple scenes on a page.`;
 
       // Update UI
       statusText.innerText = "⏳ Menyimpan...";
@@ -111,10 +142,10 @@
         });
 
         if(response.ok) {
-          statusText.innerText = "✅ Berhasil disimpan ke Google Sheets!";
+          statusText.innerText = "✅ Prompt Premium berhasil disimpan!";
           statusText.className = "status-success";
           
-          // Kosongkan form jika sukses
+          // Kosongkan form
           document.getElementById('tema').value = '';
           document.getElementById('karakter').value = '';
           document.getElementById('scene').value = '';
@@ -129,7 +160,7 @@
          statusText.className = "status-error";
       } finally {
         btn.disabled = false;
-        btn.innerText = "Generate & Simpan";
+        btn.innerText = "Generate Prompt & Simpan";
       }
     }
   </script>
