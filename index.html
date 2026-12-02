@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V13 - Bilingual</title>
+  <title>AI Prompt Studio V13.1 - Refreshed Master</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
@@ -14,11 +14,9 @@
     .input-group { margin-bottom: 15px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
     label { display: block; margin-bottom: 6px; color: #2b6cb0; font-size: 13px; font-weight: 700; }
     
-    /* Dropdown Bahasa Indonesia */
     select { width: 100%; padding: 10px; border: 2px solid #bee3f8; border-radius: 6px; font-size: 14px; color: #2d3748; background-color: #ebf8ff; cursor: pointer; margin-bottom: 8px; font-weight: 600;}
     select:focus { outline: none; border-color: #4299e1; }
     
-    /* Input Bahasa Inggris (Bisa diedit) */
     input[type="text"], textarea { width: 100%; padding: 10px 12px; border: 1px dashed #cbd5e0; border-radius: 6px; font-size: 13px; color: #4a5568; background-color: #ffffff; font-style: italic; }
     input[type="text"]:focus, textarea:focus { outline: none; border-color: #4299e1; background-color: #f0fff4; }
     
@@ -27,7 +25,6 @@
     .btn-random { background-color: #edf2f7; color: #4a5568; border: 2px dashed #cbd5e0; }
     .btn-random:hover { background-color: #e2e8f0; color: #2d3748; }
     
-    /* Special Select for Master Ideas */
     #masterIdeas { background-color: #fffaf0; border-color: #fbd38d; font-weight: 600; color: #c05621; margin-bottom: 15px; font-size: 14px; padding: 12px; }
 
     .row { display: flex; gap: 15px; }
@@ -51,36 +48,36 @@
 <body>
 
   <div class="container">
-    <h2>🎨 Bilingual Prompt Mixer V13</h2>
-    <p class="subtitle">Pilih pakai Bahasa Indonesia, sistem otomatis menerjemahkan ke English.</p>
+    <h2>🎨 Prompt Studio V13.1</h2>
+    <p class="subtitle">Ditenagai oleh 16 Ide Baru dari File Teks Anda.</p>
     
-    <!-- MENU RAHASIA: 16 IDE MASTER (Bahasa Indonesia) -->
+    <!-- DROPDOWN 16 IDE MASTER (UPDATED) -->
     <label for="masterIdeas">🎄 16 Ide Master (Auto-Fill Full)</label>
     <select id="masterIdeas" onchange="terapkanIdeMaster()">
       <option value="">-- Pilih 1 dari 16 Ide Cerita Premium --</option>
-      <option value="1">1. Kucing lucu memakai pita raksasa & syal di samping kado</option>
-      <option value="2">2. Gadis roti jahe menghias rumah Natal mungil</option>
-      <option value="3">3. Kamar tidur Natal dengan tempat tidur empuk & bantal pita</option>
-      <option value="4">4. Toko roti musim dingin dengan kue bentuk hati & kue jahe</option>
-      <option value="5">5. Kelinci lucu menikmati cokelat panas marshmallow</option>
-      <option value="6">6. Adegan belanja Natal dengan tas kado berhias pita</option>
-      <option value="7">7. Pondok salju nyaman dengan jendela bentuk hati</option>
-      <option value="8">8. Beruang lucu pakai syal rajut menghias pohon Natal</option>
-      <option value="9">9. Meja rias Natal cantik dengan botol parfum & aksesoris</option>
-      <option value="10">10. Pesta piyama Natal bersama teman hewan lucu</option>
-      <option value="11">11. Kafe Natal menawan dengan latte roti jahe</option>
-      <option value="12">12. Desa Natal mungil dengan toko lucu & orang-orangan salju</option>
-      <option value="13">13. Pakaian musim dingin lucu dipajang di rak lemari</option>
-      <option value="14">14. Anak kucing tidur di dalam kaus kaki Natal raksasa</option>
-      <option value="15">15. Piknik musim dingin romantis dengan kue bentuk hati</option>
-      <option value="16">16. Pasar Natal meriah dengan roti jahe & pita</option>
+      <option value="1">1. Kucing lucu memakai pita & syal di samping kado</option>
+      <option value="2">2. Gadis roti jahe menghias rumah permen</option>
+      <option value="3">3. Kamar Natal dengan selimut empuk, kaus kaki, & pohon</option>
+      <option value="4">4. Toko roti musim dingin dengan kue & kue jahe</option>
+      <option value="5">5. Kelinci lucu minum cokelat panas marshmallow</option>
+      <option value="6">6. Belanja Natal dengan tas kado & etalase meriah</option>
+      <option value="7">7. Pondok salju dengan jendela bentuk hati & karangan bunga</option>
+      <option value="8">8. Beruang menghias pohon Natal mungil</option>
+      <option value="9">9. Meja rias dengan parfum, pita, & lilin</option>
+      <option value="10">10. Pesta piyama Natal dengan teman hewan</option>
+      <option value="11">11. Kafe musim dingin dengan minuman & jendela bersalju</option>
+      <option value="12">12. Pasar Natal dengan kios kado & kue jahe</option>
+      <option value="13">13. Lemari musim dingin dengan mantel, penutup telinga, sepatu bot</option>
+      <option value="14">14. Anak kucing tidur di dalam kaus kaki Natal</option>
+      <option value="15">15. Orang-orangan salju memakai pita & syal rajut</option>
+      <option value="16">16. Hewan hutan bertukar kado Natal</option>
     </select>
 
     <div class="action-btns">
       <button class="btn-random" onclick="acakIde()">🎲 Acak Bebas (Campur Semua)</button>
     </div>
 
-    <!-- KOLOM 1: TEMA -->
+    <!-- KOLOM INPUT BILINGUAL -->
     <div class="input-group">
       <label>1. Tema Utama (Theme)</label>
       <select id="selectTema" onchange="updateTema()">
@@ -98,7 +95,6 @@
       <input type="text" id="tema" placeholder="(English) Akan terisi otomatis...">
     </div>
     
-    <!-- KOLOM 2: KARAKTER -->
     <div class="input-group">
       <label>2. Karakter Utama (Character)</label>
       <select id="selectKarakter" onchange="updateKarakter()">
@@ -107,16 +103,15 @@
         <option value="cute gingerbread girls">Gadis Roti Jahe</option>
         <option value="cute bunny characters">Karakter Kelinci Lucu</option>
         <option value="a cute teddy bear wearing earmuffs and a knitted scarf">Beruang Memakai Penutup Telinga & Syal</option>
+        <option value="adorable snowmen wearing bows, earmuffs, and knitted scarves">Orang-orangan Salju Memakai Pita & Syal</option>
+        <option value="sweet woodland animals">Hewan Hutan yang Manis</option>
         <option value="a chubby cute cat">Kucing Gemuk yang Menggemaskan</option>
         <option value="a Corgi dog wearing an astronaut helmet">Anjing Corgi Astronot</option>
         <option value="a friendly and cute T-Rex">T-Rex yang Ramah & Lucu</option>
-        <option value="a little mermaid with long hair">Putri Duyung Berambut Panjang</option>
-        <option value="a sleepy sloth">Kungkang Ngantuk</option>
       </select>
       <input type="text" id="karakter" placeholder="(English) Akan terisi otomatis...">
     </div>
 
-    <!-- KOLOM 3: SCENE -->
     <div class="input-group">
       <label>3. Aksi / Scene</label>
       <select id="selectScene" onchange="updateScene()">
@@ -126,10 +121,10 @@
         <option value="a cozy Christmas bedroom with fluffy bedding">Kamar Tidur Natal dengan Selimut Empuk</option>
         <option value="enjoying hot chocolate topped with marshmallows">Menikmati Cokelat Panas & Marshmallow</option>
         <option value="sleeping inside a large Christmas stocking">Tidur di Dalam Kaus Kaki Natal Raksasa</option>
+        <option value="exchanging beautifully wrapped Christmas presents">Bertukar Kado Natal yang Terbungkus Cantik</option>
         <option value="sleeping curled up inside a giant coffee mug">Tidur di Dalam Cangkir Kopi Raksasa</option>
         <option value="riding a skateboard on a halfpipe ramp">Main Skateboard di Trek Melengkung</option>
         <option value="planting a flag on the moon surface">Menancapkan Bendera di Bulan</option>
-        <option value="reading a book in a cozy blanket fort">Membaca Buku di Bawah Selimut</option>
       </select>
       <input type="text" id="scene" placeholder="(English) Akan terisi otomatis...">
     </div>
@@ -138,7 +133,7 @@
       <div class="input-group">
         <label for="audiens">Target Audiens</label>
         <select id="audiens">
-          <option value="adults and teens">Dewasa & Remaja</option>
+          <option value="teens and adults">Dewasa & Remaja</option>
           <option value="kids and toddlers">Anak-anak</option>
           <option value="general audience">Umum</option>
         </select>
@@ -174,39 +169,38 @@
   <script>
     // === DATABASE UNTUK FUNGSI ACAK (KOMBINASI ID -> EN) ===
     const dbTema = ["Cute & Girly Christmas", "Outer Space", "Dinosaurs", "Under the Sea", "Cozy Winter Cottage"];
-    const dbKarakter = ["a chubby cute cat", "a Corgi dog wearing an astronaut helmet", "a friendly and cute T-Rex", "adorable kittens wearing oversized bows", "cute gingerbread girls", "a sleepy sloth"];
-    const dbScene = ["sleeping curled up inside a giant coffee mug", "riding a skateboard on a halfpipe ramp", "sitting beside beautifully wrapped Christmas presents", "enjoying hot chocolate topped with marshmallows", "planting a flag on the moon surface"];
+    const dbKarakter = ["a chubby cute cat", "a Corgi dog wearing an astronaut helmet", "a friendly and cute T-Rex", "adorable kittens wearing oversized bows", "cute gingerbread girls", "adorable snowmen wearing bows", "sweet woodland animals"];
+    const dbScene = ["sleeping curled up inside a giant coffee mug", "riding a skateboard on a halfpipe ramp", "sitting beside beautifully wrapped Christmas presents", "enjoying hot chocolate topped with marshmallows", "exchanging beautifully wrapped Christmas presents"];
 
-    // === DATA 16 IDE MASTER (ENGLISH VERSION UNTUK PROMPT) ===
+    // === DATA 16 IDE MASTER (DARI FILE BARU ANDA) ===
     const masterIdeasData = {
-      "1": { tema: "Cute & Girly Christmas", karakter: "adorable kittens wearing oversized bows and fluffy scarves", scene: "sitting beside beautifully wrapped Christmas presents" },
-      "2": { tema: "Whimsical Winter Bakery", karakter: "cute gingerbread girls", scene: "decorating miniature Christmas cottages with icing, candy canes, and hearts" },
-      "3": { tema: "Cozy Christmas Bedroom", karakter: "fluffy bedding, bow-shaped pillows, and stockings", scene: "a cozy bedroom with fairy lights and a decorated Christmas tree" },
-      "4": { tema: "Whimsical Winter Bakery", karakter: "heart-shaped cookies and gingerbread treats", scene: "a winter bakery filled with cupcakes and festive pastries" },
-      "5": { tema: "Cozy Winter Cafe", karakter: "cute bunny characters", scene: "enjoying hot chocolate topped with marshmallows in oversized mugs" },
-      "6": { tema: "Christmas Shopping", karakter: "ribbon-covered gift bags, winter boots, and mittens", scene: "a girly Christmas shopping scene with festive storefronts" },
-      "7": { tema: "Cozy Winter Cottage", karakter: "a cozy snowy cottage with heart-shaped windows", scene: "wreaths, bows, and softly rounded snow-covered rooftops" },
-      "8": { tema: "Christmas Celebration", karakter: "a cute teddy bear wearing earmuffs and a knitted scarf", scene: "decorating a miniature Christmas tree" },
-      "9": { tema: "Christmas Girly Vanity", karakter: "an adorable vanity filled with perfume bottles and bows", scene: "hair accessories, candles, and festive decorations" },
-      "10": { tema: "Holiday Pajama Party", karakter: "cute animal friends in pajamas with fluffy slippers", scene: "a sweet holiday pajama party with Christmas cookies and cozy blankets" },
-      "11": { tema: "Christmas Cafe", karakter: "decorative mugs with gingerbread lattes", scene: "a charming café with pastries, bows, and snow outside the window" },
-      "12": { tema: "Tiny Christmas Village", karakter: "miniature snowmen and gift stalls", scene: "a tiny village featuring whimsical shops and decorated lamp posts" },
-      "13": { tema: "Winter Fashion", karakter: "cute winter outfits with fluffy coats, bows, and knitted accessories", scene: "displayed on a wardrobe rack" },
-      "14": { tema: "Cozy Christmas Morning", karakter: "an adorable kitten", scene: "sleeping inside a large Christmas stocking surrounded by stars and presents" },
-      "15": { tema: "Winter Picnic", karakter: "heart-shaped cookies, thermoses, and fluffy cushions", scene: "a romantic winter picnic with snow-covered trees" },
-      "16": { tema: "Festive Christmas Market", karakter: "gingerbread, ribbons, and handmade ornaments", scene: "a festive market selling hot chocolate" }
+      "1": { tema: "Cute & Girly Christmas", karakter: "adorable kittens wearing bows and scarves", scene: "beside Christmas presents" },
+      "2": { tema: "Whimsical Winter Bakery", karakter: "gingerbread girls", scene: "decorating candy-covered Christmas cottages" },
+      "3": { tema: "Cozy Christmas Bedroom", karakter: "fluffy blankets, stockings, bows", scene: "a decorated Christmas tree" },
+      "4": { tema: "Whimsical Winter Bakery", karakter: "cookies, cupcakes, and festive pastries", scene: "a winter bakery filled with festive treats" },
+      "5": { tema: "Cozy Winter Cafe", karakter: "cute bunnies", scene: "drinking hot chocolate with marshmallows" },
+      "6": { tema: "Christmas Shopping", karakter: "gift bags, ribbons", scene: "girly Christmas shopping with festive storefronts" },
+      "7": { tema: "Cozy Winter Cottage", karakter: "snowy cottages with heart-shaped windows", scene: "oversized wreaths and snow" },
+      "8": { tema: "Christmas Celebration", karakter: "teddy bears", scene: "decorating miniature Christmas trees" },
+      "9": { tema: "Christmas Girly Vanity", karakter: "perfumes, bows, candles, and cute accessories", scene: "festive vanity tables" },
+      "10": { tema: "Holiday Pajama Party", karakter: "adorable animal friends", scene: "Christmas pajama party" },
+      "11": { tema: "Cozy Winter Cafe", karakter: "festive drinks, pastries", scene: "cozy winter café with snowy windows" },
+      "12": { tema: "Festive Christmas Market", karakter: "gift stalls and gingerbread treats", scene: "magical Christmas market" },
+      "13": { tema: "Winter Fashion", karakter: "fluffy coats, earmuffs, boots, and scarves", scene: "cute winter wardrobes" },
+      "14": { tema: "Cozy Christmas Morning", karakter: "kittens", scene: "sleeping inside oversized Christmas stockings" },
+      "15": { tema: "Cute Winter Snow", karakter: "adorable snowmen wearing bows, earmuffs, and knitted scarves", scene: "in a snowy winter wonderland" },
+      "16": { tema: "Woodland Christmas", karakter: "sweet woodland animals", scene: "exchanging beautifully wrapped Christmas presents" }
     };
 
-    // ATURAN TEKNIS WAJIB (DARI FILE TEKS ANDA)
-    const masterRules = `ART STYLE: Adorable, whimsical, soft, cozy, and ultra-cute aesthetic. Combination of kawaii, coquette, and playful storybook illustration. Rounded, slightly chubby characters with sweet expressions. 
-ILLUSTRATION REQUIREMENTS: Pure black-and-white line art ONLY. Thick, smooth, clean, consistent black outlines. Large, clearly defined enclosed areas that are satisfying and easy to color. Moderate detail. NO grayscale, NO shading, NO gradients, NO hatching, NO colored areas, NO filled black backgrounds, NO shadows. Crisp, high-resolution, print-ready artwork. 
-COMPOSITION: One unique scene per page. Main subjects large and engaging. No text, lettering, watermarks, signatures, logos, or page numbers. 
-TECHNICAL: Pure white (#FFFFFF) background. Solid black (#000000) outlines. Smooth, polished vector-like line quality suitable for printing at 300 DPI.`;
+    // ATURAN TEKNIS WAJIB (DARI FILE BARU ANDA)
+    const masterRules = `ART STYLE: Bold and easy coloring book style with thick, smooth, rounded black outlines. Adorable characters with chubby proportions, sweet expressions, and playful personalities. Girly details including oversized bows, ribbons, hearts, fluffy accessories, stars, and snowflakes. Cozy, whimsical compositions with a magical Christmas atmosphere. Large, clearly enclosed coloring spaces with moderate detail. Cute and sophisticated rather than overly childish. 
+COMPOSITION: One unique, complete scene per page. Square 1:1 format. Large, prominent focal subjects. Balanced compositions with charming background details. Avoid overcrowding. No text, lettering, logos, or watermarks. 
+TECHNICAL REQUIREMENTS: Pure black-and-white line art ONLY. Crisp black (#000000) outlines on a completely white (#FFFFFF) background. No colors, grayscale, gradients, shadows, textures, or shading. Smooth, professional, vector-like outlines. High-resolution, 300 DPI print-ready quality. No solid black filled areas.`;
 
     // === FUNGSI SINKRONISASI BAHASA INDONESIA KE INGGRIS ===
     function updateTema() {
       const val = document.getElementById('selectTema').value;
-      document.getElementById('tema').value = val; // Value option-nya sudah bahasa Inggris
+      document.getElementById('tema').value = val; 
     }
     function updateKarakter() {
       const val = document.getElementById('selectKarakter').value;
@@ -227,7 +221,7 @@ TECHNICAL: Pure white (#FFFFFF) background. Solid black (#000000) outlines. Smoo
         document.getElementById('karakter').value = masterIdeasData[id].karakter;
         document.getElementById('scene').value = masterIdeasData[id].scene;
         
-        // Reset dropdowns (karena nilainya beda dengan preset)
+        // Reset dropdowns
         document.getElementById('selectTema').value = '';
         document.getElementById('selectKarakter').value = '';
         document.getElementById('selectScene').value = '';
