@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Prompt Studio V11 - Ultimate Mixer</title>
+  <title>AI Prompt Studio V12 - Infinite Options</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
     body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
@@ -23,11 +23,9 @@
     .action-btns button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: 0.2s; }
     .btn-random { background-color: #edf2f7; color: #4a5568; border: 2px dashed #cbd5e0; }
     .btn-random:hover { background-color: #e2e8f0; color: #2d3748; }
-    .btn-master { background-color: #fefcbf; color: #b7791f; border: 2px solid #ecc94b; }
-    .btn-master:hover { background-color: #fef08a; }
     
     /* Special Select for Master Ideas */
-    #masterIdeas { background-color: #fffaf0; border-color: #fbd38d; font-weight: 600; color: #c05621; margin-bottom: 20px; }
+    #masterIdeas { background-color: #fffaf0; border-color: #fbd38d; font-weight: 600; color: #c05621; margin-bottom: 15px; }
 
     .row { display: flex; gap: 15px; }
     .row .input-group { flex: 1; }
@@ -50,8 +48,8 @@
 <body>
 
   <div class="container">
-    <h2>🎨 Ultimate Prompt Mixer V11</h2>
-    <p class="subtitle">16 Ide Master + Fitur Acak + Ketik Manual.</p>
+    <h2>🎨 Ultimate Mixer V12</h2>
+    <p class="subtitle">Semua ide digabungkan. Pilihan melimpah!</p>
     
     <!-- MENU RAHASIA: 16 IDE MASTER -->
     <label for="masterIdeas">🎄 16 Ide Master (Auto-Fill dari File Teks)</label>
@@ -76,7 +74,7 @@
     </select>
 
     <div class="action-btns">
-      <button class="btn-random" onclick="acakIde()">🎲 Acak Bebas</button>
+      <button class="btn-random" onclick="acakIde()">🎲 Acak Bebas (Campur Semua)</button>
     </div>
 
     <!-- KOLOM 1: TEMA -->
@@ -84,13 +82,19 @@
       <label for="tema">Tema Utama (Theme)</label>
       <input type="text" id="tema" list="temaList" placeholder="Klik untuk pilih, atau ketik manual...">
       <datalist id="temaList">
+        <!-- Dari File PDF Natal -->
         <option value="Cute & Girly Christmas"></option>
         <option value="Cozy Winter Cottage"></option>
         <option value="Whimsical Winter Bakery"></option>
         <option value="Festive Christmas Market"></option>
+        <!-- Dari V7 (Mix & Match) -->
         <option value="Outer Space"></option>
         <option value="Dinosaurs"></option>
         <option value="Under the Sea"></option>
+        <option value="Food and Drink"></option>
+        <option value="Magic Forest"></option>
+        <option value="Autumn Season"></option>
+        <option value="Rainy Weather"></option>
       </datalist>
     </div>
     
@@ -99,13 +103,20 @@
       <label for="karakter">Karakter Utama (Character)</label>
       <input type="text" id="karakter" list="karakterList" placeholder="Klik untuk pilih, atau ketik manual...">
       <datalist id="karakterList">
+        <!-- Dari File PDF Natal -->
         <option value="adorable kittens wearing oversized bows and fluffy scarves"></option>
         <option value="cute gingerbread girls"></option>
         <option value="cute bunny characters"></option>
         <option value="a cute teddy bear wearing earmuffs and a knitted scarf"></option>
         <option value="an adorable kitten"></option>
+        <!-- Dari V7 (Mix & Match) -->
         <option value="a chubby cute cat"></option>
+        <option value="a Corgi dog wearing an astronaut helmet"></option>
         <option value="a friendly and cute T-Rex"></option>
+        <option value="a chubby bear wearing a chef hat"></option>
+        <option value="a little mermaid with long hair"></option>
+        <option value="a sleepy sloth"></option>
+        <option value="a cute yellow duck"></option>
       </datalist>
     </div>
 
@@ -114,13 +125,22 @@
       <label for="scene">Aksi / Scene</label>
       <input type="text" id="scene" list="sceneList" placeholder="Klik untuk pilih, atau ketik manual...">
       <datalist id="sceneList">
+        <!-- Dari File PDF Natal -->
         <option value="sitting beside beautifully wrapped Christmas presents"></option>
         <option value="decorating miniature Christmas cottages with icing"></option>
         <option value="a cozy Christmas bedroom with fluffy bedding"></option>
         <option value="a whimsical winter bakery filled with heart-shaped cookies"></option>
         <option value="enjoying hot chocolate topped with marshmallows"></option>
         <option value="sleeping inside a large Christmas stocking"></option>
+        <!-- Dari V7 (Mix & Match) -->
+        <option value="sleeping curled up inside a giant coffee mug"></option>
         <option value="riding a skateboard on a halfpipe ramp"></option>
+        <option value="planting a flag on the moon surface"></option>
+        <option value="holding a giant pink donut"></option>
+        <option value="leaning on a rock while combing hair"></option>
+        <option value="wearing a raincoat and holding an umbrella"></option>
+        <option value="collecting fallen maple leaves"></option>
+        <option value="reading a book in a cozy blanket fort"></option>
       </datalist>
     </div>
 
@@ -162,7 +182,7 @@
   </div>
 
   <script>
-    // === DATA 16 IDE MASTER (Dipisah jadi Tema, Karakter, Scene) ===
+    // === DATA 16 IDE MASTER (Sama seperti V11) ===
     const masterIdeasData = {
       "1": { tema: "Cute & Girly Christmas", karakter: "adorable kittens wearing oversized bows and fluffy scarves", scene: "sitting beside beautifully wrapped Christmas presents" },
       "2": { tema: "Whimsical Winter Bakery", karakter: "cute gingerbread girls", scene: "decorating miniature Christmas cottages with icing, candy canes, and hearts" },
@@ -191,7 +211,6 @@ TECHNICAL: Pure white (#FFFFFF) background. Solid black (#000000) outlines. Smoo
     // === FUNGSI AUTO-FILL 16 IDE MASTER ===
     function terapkanIdeMaster() {
       const id = document.getElementById('masterIdeas').value;
-      // Kosongkan custom prompt karena user pilih dari 16 ide
       document.getElementById('customPrompt').value = '';
       
       if (id && masterIdeasData[id]) {
@@ -206,14 +225,14 @@ TECHNICAL: Pure white (#FFFFFF) background. Solid black (#000000) outlines. Smoo
       }
     }
 
-    // === FUNGSI ACAK BEBAS ===
-    const dbTema = ["Outer Space", "Dinosaurs", "Under the Sea", "Cute & Girly Christmas", "Cozy Winter Cottage"];
-    const dbKarakter = ["a chubby cute cat", "a Corgi dog wearing an astronaut helmet", "a friendly and cute T-Rex", "an adorable kitten wearing an oversized bow", "a cute gingerbread girl"];
-    const dbScene = ["sleeping curled up inside a giant coffee mug", "riding a skateboard on a halfpipe ramp", "sitting beside beautifully wrapped Christmas presents", "enjoying hot chocolate topped with marshmallows"];
+    // === FUNGSI ACAK BEBAS (MENGGABUNGKAN SEMUA DATABASE) ===
+    const dbTema = ["Outer Space", "Dinosaurs", "Under the Sea", "Cute & Girly Christmas", "Cozy Winter Cottage", "Whimsical Winter Bakery", "Magic Forest", "Autumn Season"];
+    const dbKarakter = ["a chubby cute cat", "a Corgi dog wearing an astronaut helmet", "a friendly and cute T-Rex", "an adorable kitten wearing an oversized bow", "a cute gingerbread girl", "a cute teddy bear wearing a knitted scarf", "a sleepy sloth", "a little mermaid with long hair"];
+    const dbScene = ["sleeping curled up inside a giant coffee mug", "riding a skateboard on a halfpipe ramp", "sitting beside beautifully wrapped Christmas presents", "enjoying hot chocolate topped with marshmallows", "planting a flag on the moon surface", "reading a book in a cozy blanket fort", "collecting fallen maple leaves"];
 
     function acakIde() {
       document.getElementById('customPrompt').value = '';
-      document.getElementById('masterIdeas').value = ''; // Reset master dropdown
+      document.getElementById('masterIdeas').value = ''; 
       
       document.getElementById('tema').value = dbTema[Math.floor(Math.random() * dbTema.length)];
       document.getElementById('karakter').value = dbKarakter[Math.floor(Math.random() * dbKarakter.length)];
